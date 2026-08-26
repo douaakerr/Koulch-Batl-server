@@ -1,7 +1,5 @@
 import mongoose from "mongoose";
 import chalk from "chalk";
-import dns from "dns";
-dns.setServers(["8.8.8.8", "8.8.4.4"]);
 const connectDB = async () => {
   mongoose
   .connect(process.env.DB_CONNECTION)

@@ -13,7 +13,7 @@ dotenv.config();
 dns.setServers(["8.8.8.8", "8.8.4.4"]);
 
 const app = express();
-const port = process.env.PORT || 5000;
+const port = process.env.PORT;
 
 // Middlewares
 app.use(express.json());
