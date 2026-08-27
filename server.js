@@ -7,6 +7,7 @@ import connectDB from "./config/connectDB.js";
 import router from "./routes/index.js";
 import cors from "cors";
 import limiter from "./config/rate-limiter.js";
+import cookieParser from "cookie-parser";
 
 dotenv.config();
 
@@ -20,6 +21,7 @@ app.use(express.json());
 app.use(morgan("dev"));
 app.use(cors());
 app.use(limiter);
+app.use(cookieParser());
 
 // Static folder for uploaded images
 app.use("/uploads", express.static("uploads"));

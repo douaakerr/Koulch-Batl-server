@@ -1,20 +1,29 @@
-import jwt from 'jsonwebtoken'
-const JWT_SECRET = process.env.JWT_SECRET
+import jwt from "jsonwebtoken";
 
-
-exports.authCheck = (req, res, next) => {
+export const authCheck = (req, res, next) => {
+  try {
     const token = req.cookies.token;
-    console.log(token);
 
     if (!token) {
-        return res.status(401).json({ message: "Access denied" });
+      return res.status(401).json({
+        message: "Access denied. Please login.",
+      });
     }
 
-    jwt.verify(token, JWT_SECRET, (err, decoded) => {
-        if (err) {
-            return res.status(401).json({ message: "Invalid token" });
-        }
-        req.user = decoded;
-        next();
-    })
-}
+    const decoded = jwt.verify(
+      token,
+      process.env.JWT_SECRET
+    );
+
+    req.user = decoded;
+
+    next();
+
+  } catch (error) {
+    console.log("JWT ERROR:", error.message);
+
+    return res.status(401).json({
+      message: "Invalid or expired token",
+    });
+  }
+};

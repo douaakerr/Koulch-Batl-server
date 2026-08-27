@@ -12,9 +12,9 @@ const router = Router();
 
 
 router.post("/", createNewsletter);
-router.get("/newsletters", getNewsletters);
-router.get("/newsletters/:id", getNewsletter);
-router.put("/newsletters/:id", updateNewsletter);
-router.delete("/newsletters/:id", deleteNewsletter);
+router.get("/", getNewsletters);
+router.get("/:id", getNewsletter);
+router.put("/:id", updateNewsletter);
+router.delete("/:id", deleteNewsletter);
 
 export default router;
