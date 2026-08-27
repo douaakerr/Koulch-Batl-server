@@ -112,7 +112,7 @@ export const getProductById = async (req, res) => {
   try {
     const { id } = req.params;
 
-    const product = await products
+    const product = await Product
       .findById(id)
       .populate("seller", "name email role");
 
